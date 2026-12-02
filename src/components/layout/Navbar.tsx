@@ -1,0 +1,131 @@
+import { useState, useEffect } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { navItems } from '../../data/navigation'
+import { useScrollSpy, useReducedMotion } from '../../hooks'
+
+export function Navbar() {
+  const [scrolled, setScrolled] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const prefersReducedMotion = useReducedMotion()
+  const activeId = useScrollSpy(
+    navItems.map((item) => item.href.replace('#', '')),
+    120,
+  )
+
+  useEffect(() => {
+    const handleScroll = (): void => {
+      setScrolled(window.scrollY > 50)
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  const handleNavClick = (href: string): void => {
+    setMobileOpen(false)
+    const id = href.replace('#', '')
+    const el = document.getElementById(id)
+    if (el) {
+      el.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' })
+    }
+  }
+
+  return (
+    <nav
+      className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? 'border-b border-navy-700/50 bg-navy-950/80 backdrop-blur-xl'
+          : 'bg-transparent'
+      }`}
+      aria-label="Main navigation"
+    >
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-8 py-4 md:px-12 lg:px-16">
+        <a
+          href="#"
+          className="font-display text-xl font-bold text-text-primary"
+          aria-label="Home"
+          onClick={(e) => {
+            e.preventDefault()
+            window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' })
+          }}
+        >
+          <span className="text-accent">&lt;</span>
+          SB
+          <span className="text-accent">/&gt;</span>
+        </a>
+
+        {/* Desktop nav */}
+        <ul className="hidden items-center gap-8 md:flex" role="list">
+          {navItems.map((item) => {
+            const isActive = activeId === item.href.replace('#', '')
+            return (
+              <li key={item.href}>
+                <button
+                  onClick={() => handleNavClick(item.href)}
+                  className={`relative font-body text-sm transition-colors duration-200 ${
+                    isActive ? 'text-accent' : 'text-text-secondary hover:text-text-primary'
+                  }`}
+                  aria-label={`Navigate to ${item.label}`}
+                  aria-current={isActive ? 'true' : undefined}
+                >
+                  {item.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-indicator"
+                      className="absolute -bottom-1 left-0 h-0.5 w-full bg-accent"
+                      transition={{ duration: 0.3 }}
+                    />
+                  )}
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+
+        {/* Mobile hamburger */}
+        <button
+          className="relative z-50 flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden"
+          onClick={() => setMobileOpen(!mobileOpen)}
+          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={mobileOpen}
+        >
+          <motion.span
+            className="block h-0.5 w-6 bg-text-primary"
+            animate={mobileOpen ? { rotate: 45, y: 8 } : { rotate: 0, y: 0 }}
+          />
+          <motion.span
+            className="block h-0.5 w-6 bg-text-primary"
+            animate={mobileOpen ? { opacity: 0 } : { opacity: 1 }}
+          />
+          <motion.span
+            className="block h-0.5 w-6 bg-text-primary"
+            animate={mobileOpen ? { rotate: -45, y: -8 } : { rotate: 0, y: 0 }}
+          />
+        </button>
+
+        {/* Mobile drawer */}
+        <AnimatePresence>
+          {mobileOpen && (
+            <motion.div
+              initial={{ opacity: 0, x: '100%' }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: '100%' }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.3 }}
+              className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-8 bg-navy-950/98 md:hidden"
+            >
+              {navItems.map((item) => (
+                <button
+                  key={item.href}
+                  onClick={() => handleNavClick(item.href)}
+                  className="font-display text-2xl text-text-primary transition-colors hover:text-accent"
+                  aria-label={`Navigate to ${item.label}`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </nav>
+  )
+}
