@@ -1,4 +1,4 @@
-import type { MusicCreditGroup, MusicEmbed, MusicEntry } from '../types'
+import type { MusicCreditGroup, MusicEntry, MusicVideo } from '../types'
 
 export const imdbUrl = 'https://www.imdb.com/name/nm16887698/'
 
@@ -234,6 +234,17 @@ export const performances: MusicEntry[] = [
   },
 ]
 
+// Shown below the performances. Use the player's embed address for embedUrl.
+export const performanceVideos: MusicVideo[] = [
+  {
+    title: 'Paradise Valley Fault Line',
+    detail: 'Brett Koolik, live at Sound Emporium',
+    note: 'Viola, 2022',
+    url: 'https://www.youtube.com/watch?v=mCamHXZZsyQ',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/mCamHXZZsyQ',
+  },
+]
+
 export const education: MusicEntry[] = [
   {
     title: 'Vanderbilt University',
@@ -252,6 +263,3 @@ export const education: MusicEntry[] = [
     note: 'Worked with conductors Gerard Schwarz, José-Luis Novo, Grant Cooper, Keith Lockhart, and Ken Lam.',
   },
 ]
-
-// Use the player's embed address, e.g. https://www.youtube-nocookie.com/embed/<id>
-export const recordings: MusicEmbed[] = []

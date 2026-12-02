@@ -59,8 +59,7 @@ export interface MusicCreditGroup {
   credits: MusicEntry[]
 }
 
-export interface MusicEmbed {
-  title: string
+export interface MusicVideo extends MusicEntry {
   embedUrl: string
 }
 
