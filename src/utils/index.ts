@@ -38,6 +38,10 @@ export function getYear(): number {
   return new Date().getFullYear()
 }
 
+export function isUpcoming(date: string): boolean {
+  return new Date(`${date}T23:59:59`).getTime() >= Date.now()
+}
+
 export function validateEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
 }

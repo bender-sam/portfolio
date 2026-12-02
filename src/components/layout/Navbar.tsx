@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { navItems } from '../../data/navigation'
 import { useScrollSpy, useReducedMotion } from '../../hooks'
@@ -7,10 +8,19 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const prefersReducedMotion = useReducedMotion()
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
+  const currentPath = pathname.replace(/\/+$/, '') || '/'
+  const onHome = currentPath === '/'
   const activeId = useScrollSpy(
-    navItems.map((item) => item.href.replace('#', '')),
+    onHome
+      ? navItems.filter((item) => item.href.startsWith('#')).map((item) => item.href.slice(1))
+      : [],
     120,
   )
+
+  const isItemActive = (href: string): boolean =>
+    href.startsWith('#') ? activeId === href.slice(1) : currentPath === href
 
   useEffect(() => {
     const handleScroll = (): void => {
@@ -22,7 +32,19 @@ export function Navbar() {
 
   const handleNavClick = (href: string): void => {
     setMobileOpen(false)
-    const id = href.replace('#', '')
+    if (!href.startsWith('#')) {
+      if (currentPath === href) {
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' })
+      } else {
+        navigate(href)
+      }
+      return
+    }
+    if (!onHome) {
+      navigate(`/${href}`)
+      return
+    }
+    const id = href.slice(1)
     const el = document.getElementById(id)
     if (el) {
       el.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' })
@@ -43,12 +65,16 @@ export function Navbar() {
       />
       <div className="mx-auto flex max-w-6xl items-center justify-between px-8 py-4 md:px-12 lg:px-16">
         <a
-          href="#"
+          href="/"
           className="relative z-50 font-display text-xl font-bold text-text-primary"
           aria-label="Home"
           onClick={(e) => {
             e.preventDefault()
             setMobileOpen(false)
+            if (!onHome) {
+              navigate('/')
+              return
+            }
             window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' })
           }}
         >
@@ -60,7 +86,7 @@ export function Navbar() {
         {/* Desktop nav */}
         <ul className="hidden items-center gap-8 md:flex" role="list">
           {navItems.map((item) => {
-            const isActive = activeId === item.href.replace('#', '')
+            const isActive = isItemActive(item.href)
             return (
               <li key={item.href}>
                 <button

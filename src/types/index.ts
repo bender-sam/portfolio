@@ -45,6 +45,25 @@ export interface SkillGroup {
   skills: TechTag[]
 }
 
+export interface MusicEntry {
+  title: string
+  detail?: string
+  note?: string
+  url?: string
+  /** YYYY-MM-DD. Shows an "Upcoming" label through the end of that day. */
+  date?: string
+}
+
+export interface MusicCreditGroup {
+  category: string
+  credits: MusicEntry[]
+}
+
+export interface MusicEmbed {
+  title: string
+  embedUrl: string
+}
+
 export interface ContactFormData {
   name: string
   email: string

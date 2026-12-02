@@ -2,12 +2,12 @@
 
 The personal portfolio site of Samuel Bender, Senior Software Engineer. It's live at **[samuelbender.com](https://samuelbender.com)**.
 
-It's a single-page site with an animated hero, an about section, a work-history timeline, skills, and contact links.
+The home page has an animated hero, an about section, a work-history timeline, skills, and contact links. [/music](https://samuelbender.com/music) covers professional music work.
 
 ## Features
 
 - Earthy green theme, defined as Tailwind design tokens
-- Canvas particle background that adapts to screen size and pixel density
+- Canvas background of drifting code symbols or music notes that adapts to screen size and pixel density
 - Scroll-triggered animations that respect `prefers-reduced-motion`
 - Responsive layout with a full-screen mobile menu
 - Navbar that highlights the current section
@@ -19,7 +19,7 @@ It's a single-page site with an animated hero, an about section, a work-history 
 - [Vite](https://vite.dev) for development and builds
 - [Tailwind CSS 4](https://tailwindcss.com) for styling
 - [Framer Motion](https://motion.dev) for animation
-- [React Router](https://reactrouter.com) with `HashRouter`
+- [React Router](https://reactrouter.com) with `BrowserRouter`
 - ESLint and Prettier
 - GitHub Actions and GitHub Pages for deployment
 
@@ -51,7 +51,7 @@ src/
 ├── assets/        Images
 ├── components/
 │   ├── layout/    Navbar, Footer, Layout
-│   ├── sections/  Hero, About, Experience, Skills, Contact
+│   ├── sections/  Home page sections and the Music* sections
 │   └── ui/        Reusable pieces such as Button, Card, and Badge
 ├── data/          Site content
 ├── hooks/         useScrollSpy, useReducedMotion, useInView
@@ -70,6 +70,7 @@ src/
 | Bio and stats                       | `src/components/sections/About.tsx` |
 | Hero text                           | `src/components/sections/Hero.tsx`  |
 | Colors and fonts                    | `src/styles/index.css`              |
+| Music credits and experience        | `src/data/music.ts`                 |
 
 Two features are built but currently turned off:
 
@@ -79,3 +80,5 @@ Two features are built but currently turned off:
 ## Deployment
 
 Every push to `main` runs [the deploy workflow](.github/workflows/deploy.yml), which builds the site and publishes it to the `gh-pages` branch. GitHub Pages serves that branch at samuelbender.com. The custom domain is set in `public/CNAME`.
+
+GitHub Pages only serves files that exist, so the build writes `dist/music/index.html` for `/music` (see `vite.config.ts`). A new page needs the same treatment.

@@ -5,6 +5,7 @@ export const navItems: NavItem[] = [
   { label: 'Experience', href: '#experience' },
   { label: 'Skills', href: '#skills' },
   { label: 'Contact', href: '#contact' },
+  { label: 'Music', href: '/music' },
 ]
 
 export const socialLinks: SocialLink[] = [
