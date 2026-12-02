@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { motion } from 'framer-motion'
 import { useReducedMotion } from '../../hooks'
 
@@ -24,21 +25,22 @@ export function AnimatedText({
   return (
     <Tag className={className} aria-label={text}>
       {words.map((word, i) => (
-        <motion.span
-          key={`${word}-${i}`}
-          className="inline-block"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: 0.4,
-            delay: delay + i * 0.08,
-            ease: [0.25, 0.46, 0.45, 0.94],
-          }}
-          aria-hidden="true"
-        >
-          {word}
-          {i < words.length - 1 && '\u00A0'}
-        </motion.span>
+        <Fragment key={`${word}-${i}`}>
+          <motion.span
+            className="inline-block"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.4,
+              delay: delay + i * 0.08,
+              ease: [0.25, 0.46, 0.45, 0.94],
+            }}
+            aria-hidden="true"
+          >
+            {word}
+          </motion.span>
+          {i < words.length - 1 && ' '}
+        </Fragment>
       ))}
     </Tag>
   )

@@ -12,9 +12,6 @@ export function Hero() {
       const ctx = canvas.getContext('2d')
       if (!ctx || prefersReducedMotion) return
 
-      canvas.width = canvas.offsetWidth
-      canvas.height = canvas.offsetHeight
-
       interface Particle {
         x: number
         y: number
@@ -23,25 +20,16 @@ export function Hero() {
         size: number
       }
 
-      const particles: Particle[] = Array.from({ length: 40 }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.4,
-        vy: (Math.random() - 0.5) * 0.4,
-        size: Math.random() * 2 + 0.5,
-      }))
+      // Particle positions are in CSS pixels; the bitmap is scaled for sharp displays.
+      let width = 0
+      let height = 0
+      let particles: Particle[] = []
+      let animId = 0
 
-      let animId: number
-
-      const animate = (): void => {
-        ctx.clearRect(0, 0, canvas.width, canvas.height)
+      const draw = (): void => {
+        ctx.clearRect(0, 0, width, height)
 
         particles.forEach((p) => {
-          p.x += p.vx
-          p.y += p.vy
-          if (p.x < 0 || p.x > canvas.width) p.vx *= -1
-          if (p.y < 0 || p.y > canvas.height) p.vy *= -1
-
           ctx.beginPath()
           ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2)
           ctx.fillStyle = 'rgba(163, 177, 138, 0.35)'
@@ -63,12 +51,59 @@ export function Hero() {
             }
           }
         }
+      }
 
+      const resize = (): void => {
+        const nextWidth = canvas.clientWidth
+        const nextHeight = canvas.clientHeight
+        if (nextWidth === 0 || nextHeight === 0) return
+
+        if (particles.length === 0) {
+          // Fewer particles on small screens so the mesh stays airy
+          const count = Math.min(40, Math.max(20, Math.round((nextWidth * nextHeight) / 14000)))
+          particles = Array.from({ length: count }, () => ({
+            x: Math.random() * nextWidth,
+            y: Math.random() * nextHeight,
+            vx: (Math.random() - 0.5) * 0.4,
+            vy: (Math.random() - 0.5) * 0.4,
+            size: Math.random() * 2 + 0.5,
+          }))
+        } else {
+          particles.forEach((p) => {
+            p.x *= nextWidth / width
+            p.y *= nextHeight / height
+          })
+        }
+
+        width = nextWidth
+        height = nextHeight
+        const dpr = Math.min(window.devicePixelRatio || 1, 3)
+        canvas.width = Math.round(width * dpr)
+        canvas.height = Math.round(height * dpr)
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+        draw()
+      }
+
+      const animate = (): void => {
+        particles.forEach((p) => {
+          p.x += p.vx
+          p.y += p.vy
+          if (p.x < 0 || p.x > width) p.vx *= -1
+          if (p.y < 0 || p.y > height) p.vy *= -1
+        })
+        draw()
         animId = requestAnimationFrame(animate)
       }
 
+      const observer = new ResizeObserver(resize)
+      observer.observe(canvas)
+      resize()
       animate()
-      return () => cancelAnimationFrame(animId)
+
+      return () => {
+        observer.disconnect()
+        cancelAnimationFrame(animId)
+      }
     },
     [prefersReducedMotion],
   )

@@ -30,21 +30,25 @@ export function Navbar() {
   }
 
   return (
-    <nav
-      className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'border-b border-navy-700/50 bg-navy-950/80 backdrop-blur-xl'
-          : 'bg-transparent'
-      }`}
-      aria-label="Main navigation"
-    >
+    <nav className="fixed top-0 right-0 left-0 z-50" aria-label="Main navigation">
+      {/* The blur lives on its own layer: backdrop-filter on <nav> would trap the
+          fixed mobile drawer inside the navbar instead of the viewport. */}
+      <div
+        className={`absolute inset-0 -z-10 border-b transition-all duration-300 ${
+          scrolled
+            ? 'border-navy-700/50 bg-navy-950/80 backdrop-blur-xl'
+            : 'border-transparent bg-transparent'
+        }`}
+        aria-hidden="true"
+      />
       <div className="mx-auto flex max-w-6xl items-center justify-between px-8 py-4 md:px-12 lg:px-16">
         <a
           href="#"
-          className="font-display text-xl font-bold text-text-primary"
+          className="relative z-50 font-display text-xl font-bold text-text-primary"
           aria-label="Home"
           onClick={(e) => {
             e.preventDefault()
+            setMobileOpen(false)
             window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' })
           }}
         >
@@ -110,7 +114,7 @@ export function Navbar() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: '100%' }}
               transition={{ duration: prefersReducedMotion ? 0 : 0.3 }}
-              className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-8 bg-navy-950/98 md:hidden"
+              className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-8 touch-none bg-navy-950 md:hidden"
             >
               {navItems.map((item) => (
                 <button
