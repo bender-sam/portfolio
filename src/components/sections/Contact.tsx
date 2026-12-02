@@ -19,8 +19,8 @@ export function Contact() {
 
           <p className="mb-8 font-body leading-relaxed text-text-secondary">
             I&apos;m always open to discussing new opportunities, interesting projects, or
-            just chatting about technology. You can find me on GitHub,
-            LinkedIn, or Instagram.
+            just chatting about technology. You can find me on LinkedIn,
+            GitHub, or Instagram.
           </p>
 
           <div className="flex items-center gap-4">
