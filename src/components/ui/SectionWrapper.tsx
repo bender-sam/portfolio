@@ -19,7 +19,7 @@ export function SectionWrapper({
   const prefersReducedMotion = useReducedMotion()
 
   return (
-    <section id={id} className={`px-8 py-12 md:px-12 md:py-16 lg:px-16 ${className}`}>
+    <section id={id} className={`scroll-mt-12 px-8 py-12 md:scroll-mt-6 md:px-12 md:py-16 lg:px-16 ${className}`}>
       <motion.div
         className="mx-auto max-w-6xl"
         variants={prefersReducedMotion ? undefined : staggerContainer}

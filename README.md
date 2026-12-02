@@ -1,73 +1,81 @@
-# React + TypeScript + Vite
+# samuelbender.com
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The personal portfolio site of Samuel Bender, Senior Software Engineer. It's live at **[samuelbender.com](https://samuelbender.com)**.
 
-Currently, two official plugins are available:
+It's a single-page site with an animated hero, an about section, a work-history timeline, skills, and contact links.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Earthy green theme, defined as Tailwind design tokens
+- Canvas particle background that adapts to screen size and pixel density
+- Scroll-triggered animations that respect `prefers-reduced-motion`
+- Responsive layout with a full-screen mobile menu
+- Navbar that highlights the current section
+- Content kept in typed data files, separate from most of the components
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+- [React 19](https://react.dev) and [TypeScript](https://www.typescriptlang.org) in strict mode
+- [Vite](https://vite.dev) for development and builds
+- [Tailwind CSS 4](https://tailwindcss.com) for styling
+- [Framer Motion](https://motion.dev) for animation
+- [React Router](https://reactrouter.com) with `HashRouter`
+- ESLint and Prettier
+- GitHub Actions and GitHub Pages for deployment
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Requires Node.js 22.12 or newer.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+git clone https://github.com/bender-sam/portfolio.git
+cd portfolio
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The dev server runs at <http://localhost:5173>.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Command           | What it does                                        |
+| ----------------- | --------------------------------------------------- |
+| `npm run dev`     | Start the dev server                                |
+| `npm run build`   | Type-check and build to `dist/`                     |
+| `npm run preview` | Serve the production build locally                  |
+| `npm run lint`    | Run ESLint                                          |
+| `npm run deploy`  | Build and publish manually to the `gh-pages` branch |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Project structure
+
 ```
+src/
+├── assets/        Images
+├── components/
+│   ├── layout/    Navbar, Footer, Layout
+│   ├── sections/  Hero, About, Experience, Skills, Contact
+│   └── ui/        Reusable pieces such as Button, Card, and Badge
+├── data/          Site content
+├── hooks/         useScrollSpy, useReducedMotion, useInView
+├── styles/        Global styles and theme tokens
+├── types/         Shared TypeScript types
+└── utils/         Helpers and animation variants
+```
+
+## Updating content
+
+| To change                           | Edit                                |
+| ----------------------------------- | ----------------------------------- |
+| Work history                        | `src/data/experience.ts`            |
+| Skills                              | `src/data/skills.ts`                |
+| Navigation, social links, and email | `src/data/navigation.ts`            |
+| Bio and stats                       | `src/components/sections/About.tsx` |
+| Hero text                           | `src/components/sections/Hero.tsx`  |
+| Colors and fonts                    | `src/styles/index.css`              |
+
+Two features are built but currently turned off:
+
+- **Contact form:** set `contactEmail` in `src/data/navigation.ts` to show it.
+- **Projects section:** add entries to `src/data/projects.ts`, render `<Projects />` in `src/App.tsx`, and add a nav item in `src/data/navigation.ts`.
+
+## Deployment
+
+Every push to `main` runs [the deploy workflow](.github/workflows/deploy.yml), which builds the site and publishes it to the `gh-pages` branch. GitHub Pages serves that branch at samuelbender.com. The custom domain is set in `public/CNAME`.
