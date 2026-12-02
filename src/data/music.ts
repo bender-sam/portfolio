@@ -174,36 +174,6 @@ export const creditGroups: MusicCreditGroup[] = [
       },
     ],
   },
-  {
-    category: 'Artists, Ensembles & Live Experiences',
-    credits: [
-      {
-        title: 'Begin Again',
-        detail: 'Absolute Silence',
-        note: 'String Director for a live album recorded at Ocean Way Studio A, October 2026',
-        url: 'https://beginagainnashville.com/',
-      },
-      { title: 'EPCOT nighttime show', detail: 'Disney' },
-      {
-        title: 'Once Upon a Christmastime Parade',
-        detail: 'Disney',
-        note: '2024',
-        url: 'https://disneyworld.disney.go.com/entertainment/magic-kingdom/mickeys-once-upon-christmastime-parade/',
-      },
-      {
-        title: 'Symphonic Sessions at the Fisher Center',
-        detail: 'Cody Fry',
-        url: 'https://www.codyfry.com/',
-      },
-      {
-        title: '“Hopeful” Monsters',
-        detail: 'Chatterbird',
-        note: 'By Michael Rose',
-        url: 'https://www.chatterbird.org/',
-      },
-      { title: 'Shoreline: When I Need You Most', detail: 'Amy Hooper' },
-    ],
-  },
 ]
 
 // The sections below stay hidden on the page until they have entries.
@@ -216,10 +186,28 @@ export const performances: MusicEntry[] = [
     date: '2026-12-06',
   },
   {
+    title: 'Begin Again',
+    detail: 'Absolute Silence',
+    note: 'String Director for a live album recorded at Ocean Way Studio A, October 2026',
+    url: 'https://beginagainnashville.com/',
+  },
+  {
     title: 'K-LOVE Fan Awards with CAIN',
     detail: 'Grand Ole Opry House',
     note: '2024',
     url: 'https://www.klove.com/music/blog/music-news/2024-k-love-fan-awards-the-votes-are-in-8179',
+  },
+  { title: 'EPCOT nighttime show', detail: 'Disney' },
+  {
+    title: 'Once Upon a Christmastime Parade',
+    detail: 'Disney',
+    note: '2024',
+    url: 'https://disneyworld.disney.go.com/entertainment/magic-kingdom/mickeys-once-upon-christmastime-parade/',
+  },
+  {
+    title: 'Symphonic Sessions at the Fisher Center',
+    detail: 'Cody Fry',
+    url: 'https://www.codyfry.com/',
   },
   {
     title: 'Nashville Chamber Music Society',
@@ -228,10 +216,18 @@ export const performances: MusicEntry[] = [
     url: 'https://www.nashvillecms.org/our-story-mission',
   },
   {
+    title: '“Hopeful” Monsters',
+    detail: 'Chatterbird',
+    note: 'By Michael Rose',
+    url: 'https://www.chatterbird.org/',
+  },
+  {
     title: 'Rhose Studio Strings',
     detail: 'String ensemble, Nashville',
     note: 'Multiple appearances',
+    url: 'https://www.instagram.com/rhosestudiostrings/',
   },
+  { title: 'Shoreline: When I Need You Most', detail: 'Amy Hooper' },
 ]
 
 // Shown below the performances. Use the player's embed address for embedUrl.

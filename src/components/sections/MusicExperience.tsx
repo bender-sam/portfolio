@@ -8,7 +8,7 @@ export function MusicExperience() {
       {performances.length > 0 && (
         <SectionWrapper id="performances">
           <h2 className="mb-8 font-display text-3xl leading-normal font-bold text-text-primary md:text-4xl">
-            Live performance
+            Artists, Ensembles &amp; Live Performances
           </h2>
           <MusicEntryList entries={performances} />
 
