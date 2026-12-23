@@ -81,4 +81,4 @@ Two features are built but currently turned off:
 
 Every push to `main` runs [the deploy workflow](.github/workflows/deploy.yml), which builds the site and publishes it to the `gh-pages` branch. GitHub Pages serves that branch at samuelbender.com. The custom domain is set in `public/CNAME`.
 
-GitHub Pages only serves files that exist, so the build writes `dist/music/index.html` for `/music` (see `vite.config.ts`). A new page needs the same treatment.
+GitHub Pages only serves files that exist, so the build writes `dist/music/index.html` for `/music` (see `vite.config.ts`). A new page needs the same treatment, plus an entry in `public/sitemap.xml`.

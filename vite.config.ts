@@ -15,6 +15,10 @@ function musicPage(): Plugin {
           /(<meta name="description" content=").*?(")/,
           '$1Recording credits of Samuel Bender, a professional violist on film, television, and video game soundtracks.$2',
         )
+        .replace(
+          '<link rel="canonical" href="https://samuelbender.com/" />',
+          '<link rel="canonical" href="https://samuelbender.com/music/" />',
+        )
       mkdirSync('dist/music', { recursive: true })
       writeFileSync('dist/music/index.html', html)
     },

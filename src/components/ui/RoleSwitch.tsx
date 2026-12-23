@@ -31,7 +31,7 @@ function NoteIcon() {
 
 export function RoleSwitch({ active, musicianLabel, onPreview }: RoleSwitchProps) {
   const engineer = { label: 'Senior Software Engineer', to: '/', Icon: CodeIcon }
-  const musician = { label: musicianLabel, to: '/music', Icon: NoteIcon }
+  const musician = { label: musicianLabel, to: '/music/', Icon: NoteIcon }
   const [current, other] = active === 'engineer' ? [engineer, musician] : [musician, engineer]
 
   // Both pages put this link in about the same spot, so after a click the cursor is

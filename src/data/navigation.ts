@@ -1,11 +1,12 @@
 import type { NavItem, SocialLink } from '../types'
 
+// Page links keep their trailing slash: GitHub Pages redirects /music to /music/.
 export const navItems: NavItem[] = [
   { label: 'About', href: '#about' },
   { label: 'Experience', href: '#experience' },
   { label: 'Skills', href: '#skills' },
   { label: 'Contact', href: '#contact' },
-  { label: 'Music', href: '/music' },
+  { label: 'Music', href: '/music/' },
 ]
 
 export const socialLinks: SocialLink[] = [

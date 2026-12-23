@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { navItems } from '../../data/navigation'
 import { useScrollSpy, useReducedMotion } from '../../hooks'
@@ -10,7 +10,7 @@ export function Navbar() {
   const prefersReducedMotion = useReducedMotion()
   const navigate = useNavigate()
   const { pathname } = useLocation()
-  const currentPath = pathname.replace(/\/+$/, '') || '/'
+  const currentPath = pathname.replace(/\/*$/, '/')
   const onHome = currentPath === '/'
   const activeId = useScrollSpy(
     onHome
@@ -30,24 +30,22 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const handleNavClick = (href: string): void => {
+  // Section items are links to the home page, so they also work from other pages
+  const linkTarget = (href: string): string => (href.startsWith('#') ? `/${href}` : href)
+
+  const handleNavClick = (e: React.MouseEvent, href: string): void => {
+    // Leave "open in new tab" clicks to the browser
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
     setMobileOpen(false)
-    if (!href.startsWith('#')) {
-      if (currentPath === href) {
-        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' })
-      } else {
-        navigate(href)
-      }
-      return
-    }
-    if (!onHome) {
-      navigate(`/${href}`)
-      return
-    }
-    const id = href.slice(1)
-    const el = document.getElementById(id)
-    if (el) {
-      el.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' })
+
+    // Already on the right page: scroll there instead of navigating
+    const behavior = prefersReducedMotion ? 'auto' : 'smooth'
+    if (href === currentPath) {
+      e.preventDefault()
+      window.scrollTo({ top: 0, behavior })
+    } else if (onHome && href.startsWith('#')) {
+      e.preventDefault()
+      document.getElementById(href.slice(1))?.scrollIntoView({ behavior })
     }
   }
 
@@ -89,9 +87,10 @@ export function Navbar() {
             const isActive = isItemActive(item.href)
             return (
               <li key={item.href}>
-                <button
-                  onClick={() => handleNavClick(item.href)}
-                  className={`relative font-body text-sm transition-colors duration-200 ${
+                <Link
+                  to={linkTarget(item.href)}
+                  onClick={(e) => handleNavClick(e, item.href)}
+                  className={`relative inline-block font-body text-sm transition-colors duration-200 ${
                     isActive ? 'text-accent' : 'text-text-secondary hover:text-text-primary'
                   }`}
                   aria-label={`Navigate to ${item.label}`}
@@ -105,7 +104,7 @@ export function Navbar() {
                       transition={{ duration: 0.3 }}
                     />
                   )}
-                </button>
+                </Link>
               </li>
             )
           })}
@@ -143,14 +142,15 @@ export function Navbar() {
               className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-8 touch-none bg-navy-950 md:hidden"
             >
               {navItems.map((item) => (
-                <button
+                <Link
                   key={item.href}
-                  onClick={() => handleNavClick(item.href)}
+                  to={linkTarget(item.href)}
+                  onClick={(e) => handleNavClick(e, item.href)}
                   className="font-display text-2xl text-text-primary transition-colors hover:text-accent"
                   aria-label={`Navigate to ${item.label}`}
                 >
                   {item.label}
-                </button>
+                </Link>
               ))}
             </motion.div>
           )}
